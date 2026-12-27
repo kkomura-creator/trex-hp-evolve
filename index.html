@@ -37,6 +37,7 @@
       <li><a href="#coexist">AI × Human</a></li>
       <li><a href="#values">Values</a></li>
       <li><a href="#flow">Flow</a></li>
+      <li><a href="#company">Company</a></li>
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
     <button class="ham" id="ham" aria-label="メニュー" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
@@ -230,15 +231,64 @@
     <p class="label">Contact</p>
     <h2>このサイトも、<br>Trexがつくりました。</h2>
     <p class="cta-lead">デザインも、仕組みも、動画も、広告も。<br>AIと人のかけあわせで、あなたの会社の<br class="sp">「らしさ」をかたちにします。<br>HP・WEBサイト制作のご相談も、お気軽にどうぞ。</p>
-    <a class="cta-btn" href="https://www.tr-ex.co.jp/contact" target="_blank" rel="noopener">Trexに相談してみる<i aria-hidden="true">→</i></a>
+    <a class="cta-btn" href="#form">Trexに相談してみる<i aria-hidden="true">↓</i></a>
     <p class="cta-sm">対応時間：平日 10:00〜18:00</p>
   </div>
+</section>
+
+<!-- ===== お問い合わせフォーム ===== 送信先は assets/main.js の SEND_TO -->
+<section class="form-sec" id="form">
+  <div class="form-head">
+    <p class="label">Contact form</p>
+    <h2 class="sec-title">まずは、<br>お話を<br class="pc">聞かせてください。</h2>
+    <p>無料相談は約30分です。<br>内容を確認し、2営業日以内に担当者よりご連絡します。</p>
+    <p class="form-mail">メールでのご相談<br><a href="mailto:contact@tr-ex.co.jp">contact@tr-ex.co.jp</a></p>
+  </div>
+  <div class="form-body">
+    <form id="contactForm" novalidate>
+      <div class="f"><label for="name">お名前<em>必須</em></label><input id="name" name="name" type="text" autocomplete="name" maxlength="50" required aria-describedby="name-e"><p class="f-err" id="name-e"></p></div>
+      <div class="f"><label for="org">会社名<em>必須</em></label><input id="org" name="company" type="text" autocomplete="organization" maxlength="100" required aria-describedby="org-e"><p class="f-err" id="org-e"></p></div>
+      <div class="f"><label for="email">メールアドレス<em>必須</em></label><input id="email" name="email" type="email" autocomplete="email" maxlength="100" required aria-describedby="email-e" inputmode="email"><p class="f-err" id="email-e"></p></div>
+      <div class="f"><label for="phone">電話番号<span>任意</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="phone-e" inputmode="tel"><p class="f-err" id="phone-e"></p></div>
+      <div class="f wide"><label for="topic">ご相談の内容<em>必須</em></label><select id="topic" name="topic" required aria-describedby="topic-e"><option value="">選んでください</option><option>AI業務効率化・システム開発</option><option>SNS自動運用</option><option>ブランディング動画制作</option><option>WEB広告・HP制作</option><option>その他・まだ決まっていない</option></select><p class="f-err" id="topic-e"></p></div>
+      <div class="f"><label for="budget">ご予算<em>必須</em></label><select id="budget" name="budget" required aria-describedby="budget-e"><option>未定・相談したい</option><option>100万円未満</option><option>100万円〜300万円</option><option>300万円〜500万円</option><option>500万円〜1,000万円</option><option>1,000万円以上</option></select><p class="f-err" id="budget-e"></p></div>
+      <div class="f"><label for="urgency">始めたい時期<em>必須</em></label><select id="urgency" name="urgency" required aria-describedby="urgency-e"><option>検討中（時期未定）</option><option>緊急（1週間以内）</option><option>急ぎ（1ヶ月以内）</option><option>通常（3ヶ月以内）</option></select><p class="f-err" id="urgency-e"></p></div>
+      <div class="f wide"><label for="message">お悩み・ご要望<em>必須</em></label><textarea id="message" name="message" rows="6" maxlength="1900" required aria-describedby="message-e"></textarea><p class="f-err" id="message-e"></p></div>
+      <div class="f wide f-ok"><label for="agree"><input id="agree" name="agree" type="checkbox" required aria-describedby="agree-e"><span><a href="https://www.tr-ex.co.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します</span></label><p class="f-err" id="agree-e"></p></div>
+      <div class="f-trap" aria-hidden="true"><label for="website">入力しないでください</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="form-msg" id="formMsg" role="alert"></p>
+      <button class="form-btn wide" id="formBtn" type="submit">この内容で送信する</button>
+      <noscript><p class="wide">フォームを使うにはJavaScriptが必要です。contact@tr-ex.co.jp へメールでもご相談いただけます。</p></noscript>
+    </form>
+    <div class="form-done" id="formDone" tabindex="-1" hidden>
+      <h3>送信しました。<br>ありがとうございます。</h3>
+      <p>担当者より2営業日以内にご連絡します。確認のメールが届かないときは、迷惑メールのフォルダもご覧ください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 会社概要 ===== -->
+<section class="company" id="company">
+  <div class="sec-head">
+    <p class="label">Company</p>
+    <h2 class="sec-title">会社概要</h2>
+  </div>
+  <dl>
+    <div><dt>会社名</dt><dd>株式会社Trex（ティーレックス）</dd></div>
+    <div><dt>設立</dt><dd>2025年6月</dd></div>
+    <div><dt>所在地</dt><dd>〒106-0032<br>東京都港区六本木3丁目16番12号<br class="sp"> KSビル5F<br><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%85%AD%E6%9C%AC%E6%9C%A83%E4%B8%81%E7%9B%AE16%E7%95%AA12%E5%8F%B7%20KS%E3%83%93%E3%83%AB" target="_blank" rel="noopener">地図で見る</a></dd></div>
+    <div><dt>事業内容</dt><dd>AI業務効率化・システム開発<br>SNS自動運用<br>ブランディング動画制作<br>WEB広告・HP制作</dd></div>
+    <div><dt>メール</dt><dd><a href="mailto:contact@tr-ex.co.jp">contact@tr-ex.co.jp</a></dd></div>
+    <div><dt>対応時間</dt><dd>平日 10:00〜18:00</dd></div>
+  </dl>
 </section>
 
 </main>
 <footer>
   <img src="assets/logo.png" alt="Trex">
   <p class="ft-tag">AI × HUMAN — COEXIST.</p>
+  <address>〒106-0032 東京都港区六本木3丁目16番12号 KSビル5F</address>
+  <p class="ft-links"><a href="#company">会社概要</a><a href="https://www.tr-ex.co.jp/privacy" target="_blank" rel="noopener">プライバシーポリシー</a></p>
   <p class="ft-cp">© 2026 株式会社Trex All rights reserved.</p>
 </footer>
 

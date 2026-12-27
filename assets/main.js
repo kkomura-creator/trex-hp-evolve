@@ -81,3 +81,38 @@ if (calm) story(chars.length);
 (document.fonts ? Promise.race([Promise.all([document.fonts.load('900 100px "Noto Sans JP T"', '時間'), document.fonts.load('700 100px "Shippori T"', '想い')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(() => { start(); scroll(); });
 scroll();
 })();
+
+/* お問い合わせフォーム: 会社のHPの受け口(contact@tr-ex.co.jp に届き、送った人へ確認メールが出る)へ送る */
+(() => {
+'use strict';
+const SEND_TO = 'https://www.tr-ex.co.jp/api/contact', MAIL = 'contact@tr-ex.co.jp';
+const form = document.getElementById('contactForm'), btn = document.getElementById('formBtn'), msg = document.getElementById('formMsg'), done = document.getElementById('formDone'), F = id => document.getElementById(id);
+const half = s => s.normalize('NFKC').trim(), val = id => F(id).value.trim(), tel = () => half(F('phone').value).replace(/[‐‑–—―−ー]/g, '-');
+const rules = {
+  name: () => !val('name') ? 'お名前を入力してください' : val('name').length < 2 ? 'お名前は2文字以上で入力してください' : '',
+  org: () => val('org') ? '' : '会社名を入力してください',
+  email: () => !val('email') ? 'メールアドレスを入力してください' : /^[a-z0-9_+-]+(\.[a-z0-9_+-]+)*@([a-z0-9][a-z0-9-]*\.)+[a-z]{2,}$/i.test(half(F('email').value)) ? '' : 'メールアドレスの形を確認してください',
+  phone: () => !tel() || (/^[0-9\-\s()]+$/.test(tel()) && tel().replace(/\D/g, '').length >= 10) ? '' : '電話番号は10けた以上の数字で入力してください',
+  topic: () => val('topic') ? '' : 'ご相談の内容を選んでください',
+  message: () => val('message') ? '' : 'お悩み・ご要望を入力してください',
+  agree: () => F('agree').checked ? '' : '同意のチェックを入れてください'
+};
+const check = id => { const e = rules[id](); F(id + '-e').textContent = e; F(id).setAttribute('aria-invalid', !!e); return !e; };
+Object.keys(rules).forEach(id => { F(id).addEventListener('change', () => check(id)); F(id).addEventListener('input', () => F(id).getAttribute('aria-invalid') === 'true' && check(id)); });
+const say = t => { msg.textContent = t + ' お急ぎの場合は '; const a = document.createElement('a'); a.href = 'mailto:' + MAIL; a.textContent = MAIL; msg.append(a, ' へご連絡ください。'); };
+let busy = false;
+form.addEventListener('submit', async e => {
+  e.preventDefault(); if (busy) return; msg.textContent = '';
+  const bad = Object.keys(rules).filter(id => !check(id)); if (bad.length) { F(bad[0]).focus(); return; }
+  if (F('website').value) return; /* 自動で書き込む迷惑送信 */
+  busy = true; btn.disabled = true; btn.textContent = '送信しています'; const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
+  /* 受け口の「サービス種別」は選択肢が決まっているので「その他」で送り、選んだ内容は本文の先頭に書く */
+  const body = { name: val('name'), company: val('org'), email: half(F('email').value), position: '', phone: tel(), serviceType: 'その他', budget: val('budget'), urgency: val('urgency'), message: `【ご相談の内容】${val('topic')}\n\n${val('message')}`, privacyPolicy: true };
+  try {
+    const r = await fetch(SEND_TO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: stop.signal }), j = await r.json().catch(() => ({}));
+    if (r.ok && j.success) { form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' }); }
+    else say('送信できませんでした。入力した内容は残っています。');
+  } catch { say('送信の結果を確認できませんでした。すでに届いている場合があります。'); }
+  finally { clearTimeout(timer); busy = false; btn.disabled = false; btn.textContent = 'この内容で送信する'; }
+});
+})();
